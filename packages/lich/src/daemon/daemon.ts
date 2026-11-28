@@ -307,41 +307,23 @@ export async function runDaemon(
 
   let emptyTicks = 0;
   let shutdownTimer: NodeJS.Timeout | null = null;
-  let ticking = false;
-  let tickRequested = false;
 
-  const checkAlive = async (): Promise<void> => {
+  const tick = async (): Promise<void> => {
     if (shutdownReason !== null) return;
     const alive = await countAliveStacks(stateRoot).catch(() => 0);
     if (alive === 0) {
       emptyTicks++;
       if (emptyTicks >= shutdownGraceTicks) {
         signalShutdown(`auto-shutdown (${emptyTicks} empty ticks)`);
+        return;
       }
     } else {
       emptyTicks = 0;
     }
-  };
-
-  const tick = async (): Promise<void> => {
-    if (ticking) {
-      tickRequested = true;
-      return;
-    }
-    ticking = true;
-    if (shutdownTimer !== null) clearTimeout(shutdownTimer);
-    shutdownTimer = null;
-    try {
-      do {
-        tickRequested = false;
-        await checkAlive();
-      } while (tickRequested && shutdownReason === null);
-    } finally {
-      ticking = false;
-    }
     // setTimeout (not setInterval) so a slow snapshot read doesn't
     // cause back-to-back ticks.
     if (shutdownReason === null) {
+      if (shutdownTimer !== null) clearTimeout(shutdownTimer);
       shutdownTimer = setTimeout(tick, shutdownCheckMs);
     }
   };
