@@ -69,6 +69,7 @@ function makeProfile(
     env_files: [],
     env_from: [],
     lifecycle: { before_up: [], after_up: [], before_down: [], after_down: [] },
+    links: {},
     ...overrides,
   };
 }

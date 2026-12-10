@@ -24,6 +24,7 @@ export interface StackView {
   /** Proxy port; always present so clients can build any service URL even when no routing exists yet. */
   proxy_port?: number;
   started_at?: string;
+  links?: Record<string, string>;
 }
 
 /** Sorted by worktree_name; tolerant of missing stateRoot, missing/malformed state.json, and non-directory entries. */
@@ -133,6 +134,9 @@ function snapshotToView(
 
   if (snap.active_profile !== undefined) {
     view.active_profile = snap.active_profile;
+  }
+  if (snap.links !== undefined) {
+    view.links = snap.links;
   }
 
   // primary_url = first routing entry's friendly URL.

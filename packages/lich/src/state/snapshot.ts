@@ -139,6 +139,7 @@ export interface StackSnapshot {
    * Readers and the proxy must preserve that distinction.
    */
   routing?: RoutingEntry[];
+  links?: Record<string, string>;
   /** Top-level + profile before_down hooks with pre-resolved env, snapshotted at up time. */
   before_down?: SnapshotLifecycleEntry[];
   /** Top-level + profile after_down hooks with pre-resolved env, snapshotted at up time. */

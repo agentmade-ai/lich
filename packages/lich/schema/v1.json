@@ -1023,6 +1023,13 @@
       "additionalProperties": false,
       "description": "Top-level hooks at stack boundaries: before_up, after_up, before_down, after_down."
     },
+    "links": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Map of `label -> URL` shown as links on the stack in the dashboard. Supports `${...}` interpolation."
+    },
     "env_groups": {
       "type": "object",
       "propertyNames": {
@@ -1377,6 +1384,13 @@
             },
             "additionalProperties": false,
             "description": "Profile-scoped lifecycle hooks. Merge with top-level (LIFO on the down phases)."
+          },
+          "links": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Profile-scoped dashboard links. Override top-level on collision."
           }
         },
         "additionalProperties": false

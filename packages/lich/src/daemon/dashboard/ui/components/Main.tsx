@@ -153,6 +153,17 @@ function MainHeader({
         </div>
       </div>
       <div className="main-hd-r">
+        {Object.entries(stack.links ?? {}).map(([label, href]) => (
+          <a
+            key={label}
+            className="btn"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {label}
+          </a>
+        ))}
         <button
           className="btn"
           disabled={restarting || stopping}

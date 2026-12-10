@@ -240,6 +240,7 @@ export interface ProfileDef {
    * top-level (LIFO).
    */
   lifecycle?: TopLevelLifecycle;
+  links?: Record<string, string>;
 }
 
 export interface LichConfig {
@@ -251,6 +252,7 @@ export interface LichConfig {
   env_files?: EnvFiles;
   env_from?: EnvFrom;
   lifecycle?: TopLevelLifecycle;
+  links?: Record<string, string>;
 
   /** Built-in `stack` group is implicit; the schema rejects redeclaration. */
   env_groups?: Record<string, EnvGroupDef>;

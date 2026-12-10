@@ -14,6 +14,11 @@ const envMapSchema = {
   additionalProperties: envValueSchema,
 } as const;
 
+const linksSchema = {
+  type: "object",
+  additionalProperties: { type: "string" },
+} as const;
+
 const envFilesSchema = {
   type: "array",
   items: { type: "string" },
@@ -525,6 +530,10 @@ export const profileSchema = {
       ...topLevelLifecycleSchema,
       description: "Profile-scoped lifecycle hooks. Merge with top-level (LIFO on the down phases).",
     },
+    links: {
+      ...linksSchema,
+      description: "Profile-scoped dashboard links. Override top-level on collision.",
+    },
   },
   additionalProperties: false,
 } as const;
@@ -659,6 +668,10 @@ export const schema = {
     lifecycle: {
       ...topLevelLifecycleSchema,
       description: "Top-level hooks at stack boundaries: before_up, after_up, before_down, after_down.",
+    },
+    links: {
+      ...linksSchema,
+      description: "Map of `label -> URL` shown as links on the stack in the dashboard. Supports `${...}` interpolation.",
     },
     // Built-in group name `stack` is reserved — `propertyNames` rejects
     // redeclaration at parse time.
