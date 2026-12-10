@@ -5,7 +5,7 @@
  * Merge semantics:
  *   - `services`, `owned`: union-deduplicated, parents-first (in declared
  *     order) then child. Order is load-bearing for reproducibility.
- *   - `env`: per-key layering, later layers override; child wins.
+ *   - `env`, `links`: per-key layering, later layers override; child wins.
  *   - `env_files`, `env_from`: ordered concat, parents (declared order) then child.
  *   - `lifecycle.{before,after}_up`: parents (declared order) then child —
  *     specialization runs AFTER base setup.
@@ -41,6 +41,7 @@ export interface ResolvedProfile {
   env_files: EnvFiles;
   env_from: EnvFrom;
   lifecycle: Required<TopLevelLifecycle>;
+  links: Record<string, string>;
 }
 
 /**
@@ -176,12 +177,14 @@ function resolveInternal(
   const after_up: LifecycleList = [];
   const before_down: LifecycleList = [];
   const after_down: LifecycleList = [];
+  const links: Record<string, string> = {};
 
   // parents in declared order: parent[0] is the most-overridden layer
   for (const parent of parents) {
     appendDeduped(services, parent.services);
     appendDeduped(owned, parent.owned);
     Object.assign(env, parent.env);
+    Object.assign(links, parent.links);
     env_files.push(...parent.env_files);
     env_from.push(...parent.env_from);
     before_up.push(...parent.lifecycle.before_up);
@@ -194,6 +197,7 @@ function resolveInternal(
   appendDeduped(services, def.services);
   appendOwnedDeduped(owned, def.owned, discoverParents);
   if (def.env) Object.assign(env, def.env);
+  if (def.links) Object.assign(links, def.links);
   if (def.env_files) env_files.push(...def.env_files);
   if (def.env_from) env_from.push(...def.env_from);
   if (def.lifecycle?.before_up) before_up.push(...def.lifecycle.before_up);
@@ -219,6 +223,7 @@ function resolveInternal(
       before_down,
       after_down,
     },
+    links,
   };
   memo.set(name, resolved);
   return resolved;

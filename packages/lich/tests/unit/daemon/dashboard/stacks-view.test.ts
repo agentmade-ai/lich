@@ -372,3 +372,21 @@ describe("loadStacksView — active_profile passthrough", () => {
     expect(result[0].active_profile).toBeUndefined();
   });
 });
+
+describe("loadStacksView — links", () => {
+  it("passes snapshot links through", async () => {
+    const links = { "Log in": "https://auth.feature-x.localhost/dev-login" };
+    writeStateJson("stack-1", {
+      stack_id: "stack-1",
+      worktree_name: "feature-x",
+      worktree_path: "/tmp/feature-x",
+      status: "up",
+      started_at: "2026-05-24T10:00:00.000Z",
+      services: [],
+      links,
+    });
+
+    const result = await loadStacksView(stateRoot, 3300);
+    expect(result[0].links).toEqual(links);
+  });
+});

@@ -60,6 +60,7 @@ import { waitForHttpReady } from "../ready/http-get.js";
 import { waitForTcpReady } from "../ready/tcp.js";
 import { waitForCmdReady } from "../ready/cmd.js";
 import {
+  interpolateRecord,
   interpolateString,
   type InterpolationContext,
 } from "../config/interpolation.js";
@@ -162,6 +163,7 @@ interface UpState {
   runId: string;
   activeProfile?: string;
   resolvedProfile?: ResolvedProfile;
+  links?: Record<string, string>;
   /** Per-owned-service LogTail registry. Stays RUNNING after a successful `lich up` returns so post-startup `fail_when` matches still fire — torn down by `lich down`. */
   logTails: Map<string, LogTail>;
   /** Per-owned-service `ready_when.capture` results; consumed by downstream services for `${owned.<name>.captured.<key>}`. */
@@ -496,6 +498,11 @@ export async function runUpLocal(input: RunUpInput): Promise<RunUpResult> {
       profile: resolvedProfile ?? undefined,
       baseEnv: sharedEnvBase,
     });
+    state.links = interpolateRecord(
+      { ...config.links, ...resolvedProfile?.links },
+      buildInterpCtx(worktree, allocatedPorts, state.capturedValues),
+      "links",
+    );
     envPhase.end("ok");
 
     // Closure for long-form lifecycle entries with `env_group: <name>`.
@@ -2128,6 +2135,9 @@ async function writeStateSnapshot(state: UpState): Promise<void> {
   // `state.routing` distinguishes undefined (mid-startup/failed — omit key) from [] (stack with zero routes — emit empty array).
   if (state.routing !== undefined) {
     snapshot.routing = state.routing;
+  }
+  if (state.links !== undefined && Object.keys(state.links).length > 0) {
+    snapshot.links = state.links;
   }
   if (state.stackBeforeDown !== undefined) {
     snapshot.before_down = state.stackBeforeDown;

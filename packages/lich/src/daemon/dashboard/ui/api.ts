@@ -46,6 +46,7 @@ export interface StackView {
   proxy_port?: number;
   /** ISO 8601 timestamp. */
   started_at?: string;
+  links?: Record<string, string>;
 }
 
 /** Result of a stack action (restart/stop). */

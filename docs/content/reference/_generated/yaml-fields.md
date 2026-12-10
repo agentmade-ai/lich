@@ -17,6 +17,7 @@
 | `env_files` | `string[]` | no | Dotenv files loaded into the stack env (gitignored `.env` is the common pattern). |
 | `env_from` | `array` | no | Shell-out sources for stack env (e.g. secret-manager exports like Infisical/1Password/Doppler). |
 | `lifecycle` | `object` | no | Top-level hooks at stack boundaries: before_up, after_up, before_down, after_down. |
+| `links` | `object` | no | Map of `label -> URL` shown as links on the stack in the dashboard. Supports `${...}` interpolation. |
 | `env_groups` | `object` | no | Named env-var bundles for `lich exec --env-group` and `lifecycle.*[].env_group:`. |
 | `commands` | `object` | no | Custom CLI commands invoked via `lich <name>`. Inherit the stack's env by default. |
 | `profiles` | `object` | no | Named subsets of the stack. Pick a service set and env for a given run. |
@@ -83,6 +84,7 @@
 | `env_files` | `string[]` | no | Profile-scoped dotenv files. Merge with top-level. |
 | `env_from` | `array` | no | Profile-scoped shell-out env sources. Merge with top-level. |
 | `lifecycle` | `object` | no | Profile-scoped lifecycle hooks. Merge with top-level (LIFO on the down phases). |
+| `links` | `object` | no | Profile-scoped dashboard links. Override top-level on collision. |
 
 
 ## Custom command (`commands.<name>`) {#commands}

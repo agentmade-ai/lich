@@ -129,6 +129,21 @@ describe("resolveProfile (env layering)", () => {
       LOG_LEVEL: "info",
     });
   });
+
+  it("layers links like env", () => {
+    const result = resolveProfile(
+      "child",
+      configWith({
+        base: { links: { Docs: "http://base/docs", Login: "http://base/login" } },
+        child: { extends: "base", links: { Login: "http://child/login" } },
+      }),
+    );
+
+    expect(result.links).toEqual({
+      Docs: "http://base/docs",
+      Login: "http://child/login",
+    });
+  });
 });
 
 describe("resolveProfile (env_files / env_from concatenation)", () => {

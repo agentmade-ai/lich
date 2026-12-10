@@ -329,6 +329,7 @@ describe("resolveEnvGroup (profile threading)", () => {
           env_files: [],
           env_from: [],
           lifecycle: { before_up: [], after_up: [], before_down: [], after_down: [] },
+          links: {},
         },
       }),
     );
@@ -362,6 +363,7 @@ describe("resolveEnvGroup (profile threading)", () => {
           env_files: [],
           env_from: [],
           lifecycle: { before_up: [], after_up: [], before_down: [], after_down: [] },
+          links: {},
         },
       }),
     );
@@ -389,6 +391,7 @@ describe("resolveEnvGroup (profile threading)", () => {
           env_files: [],
           env_from: [],
           lifecycle: { before_up: [], after_up: [], before_down: [], after_down: [] },
+          links: {},
         },
       }),
     );
@@ -415,6 +418,7 @@ describe("resolveEnvGroup (profile threading)", () => {
           env_files: [],
           env_from: [],
           lifecycle: { before_up: [], after_up: [], before_down: [], after_down: [] },
+          links: {},
         },
       }),
     );
